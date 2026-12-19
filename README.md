@@ -9,6 +9,7 @@ This project provides a PowerShell-based tool to schedule and reboot Unifi Acces
 
 - **Scheduled Reboots:** Reboots APs based on a configurable schedule.
 - **Automatic Session Refresh:** If the session cookie expires, the script automatically re-authenticates with the controller.
+- **UniFi OS and standalone controllers:** The script tries the UniFi OS login (`/api/auth/login`) first and then the login of a standalone UniFi Network Application (`/api/login`). On UniFi OS (UniFi OS Server, UDM, Cloud Key on UniFi OS) it calls the Network API under `/proxy/network` and sends the CSRF token. Set `UNIFI_CONTROLLER_URL` to the base URL of the console, without `/proxy/network`. On UniFi OS, use a local account, not a UI.com account.
 - **Linux Compatible:** Built to run in a Linux container using PowerShell Core.
 - **Dockerized:** Easily deployed using Docker or Docker Compose.
 
